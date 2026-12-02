@@ -1,0 +1,13 @@
+---
+// Signature «Поворотник»: the chevron of the Еліта logo drawn as a turn signal (SVG, not PNG — P-R001).
+// `dir` points where the next manoeuvre is: left | right | down | up.
+interface Props { dir?: "left" | "right" | "down" | "up"; class?: string; size?: number }
+const { dir = "left", class: cls, size = 24 } = Astro.props;
+const rot = { left: 0, up: 90, right: 180, down: 270 }[dir];
+---
+<svg class:list={["chevron", cls]} data-rec="P-R001" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" style={`--rot:${rot}deg`}>
+  <path d="M15.5 1 22 1 11 12 22 23 15.5 23 4.5 12Z" fill="currentColor" />
+</svg>
+<style>
+  .chevron { transform: rotate(var(--rot)); flex: none; }
+</style>

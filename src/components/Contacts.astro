@@ -1,0 +1,65 @@
+---
+import Chevron from "./Chevron.astro";
+import { mainPhone, otherPhones, channels, socials } from "../data/school";
+---
+<section id="contacts" class="sec ct on-dark" aria-labelledby="ct-title">
+  <div class="container ct__grid">
+    <h2 id="ct-title" class="ct__title">Запишіться дзвінком або в месенджері</h2>
+
+    <div class="ct__main">
+      <Chevron dir="right" size={72} class="ct__sig" />
+      <a class="ct__phone num" href={`tel:${mainPhone.tel}`}>{mainPhone.display}</a>
+    </div>
+
+    <div class="ct__ch">
+      <p class="ct__label">Написати</p>
+      <ul class="ct__msg">
+        {channels.map((c) => <li><a class="btn btn--outline-light" href={c.href} rel="noopener" target="_blank">{c.name}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="ct__more">
+      <p class="ct__label">Інші номери</p>
+      <ul class="ct__phones">
+        {otherPhones.map((p) => (
+          <li><a class="ct__tel tnum" href={`tel:${p.tel}`}>{p.display}</a> <span class="ct__note">{p.note}</span></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="ct__soc">
+      <p class="ct__label">Соцмережі</p>
+      <ul class="ct__social">
+        {socials.map((s) => <li><a class="link" href={s.href} rel="noopener" target="_blank">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ct { background: var(--color-text); color: var(--color-white); }
+  .ct__grid { display: grid; gap: var(--s-5) var(--gutter); grid-template-columns: minmax(0, 1fr); }
+  .ct__title { max-width: 16ch; }
+  .ct__main { display: flex; align-items: center; gap: var(--s-3); padding-block: var(--s-4); border-block: 1px solid var(--color-on-dark-line); min-width: 0; }
+  :global(.ct__sig) { color: var(--color-brand); width: clamp(28px, 6vw, 72px); height: auto; }
+  .ct__phone { font-size: clamp(1.75rem, 0.4rem + 6.4vw, 6rem); color: var(--color-white); text-decoration: none; white-space: nowrap; transition: color var(--dur-micro) var(--ease-out); }
+  .ct__phone:hover { color: var(--color-on-accent-muted); }
+  .ct__label { color: var(--color-on-dark-muted); font-size: var(--fs-sm); margin-bottom: var(--s-2); }
+  .ct__msg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  .ct__msg .btn { width: 100%; padding: 0 var(--s-2); }
+  .ct__phones, .ct__social { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-1); }
+  .ct__phones li { display: grid; padding-bottom: var(--s-2); }
+  .ct__tel { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--color-white); text-decoration: none; white-space: nowrap; }
+  .ct__tel:hover { text-decoration: underline; }
+  .ct__note { color: var(--color-on-dark-muted); font-size: var(--fs-sm); }
+  .ct__social { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+  .ct__social a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  @media (min-width: 64rem) {
+    .ct__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: var(--s-6); }
+    .ct__title { grid-column: 1 / span 8; }
+    .ct__main { grid-column: 1 / -1; }
+    .ct__ch { grid-column: 1 / span 4; }
+    .ct__more { grid-column: 5 / span 5; }
+    .ct__soc { grid-column: 10 / span 3; }
+  }
+</style>

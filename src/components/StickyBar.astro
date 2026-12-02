@@ -1,0 +1,22 @@
+---
+import MessengerMenu from "./MessengerMenu.astro";
+import { mainPhone } from "../data/school";
+---
+<div class="bar" data-bar data-rec="R-003">
+  <a class="btn btn--primary bar__call" href={`tel:${mainPhone.tel}`}>Зателефонувати</a>
+  <MessengerMenu up class="bar__write" />
+</div>
+
+<style>
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s-2);
+    padding: var(--s-2) var(--space) calc(var(--s-2) + env(safe-area-inset-bottom));
+    background: var(--color-bg); border-top: 1px solid var(--color-line);
+    transition: transform var(--dur-short) var(--ease-out), visibility 0s linear 0s;
+  }
+  .bar :global(.bar__write), .bar :global(.bar__write > .btn) { width: 100%; }
+  .bar :global(.bar__write .msg__list) { left: auto; right: 0; }
+  @media (min-width: 48rem) { .bar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+</style>

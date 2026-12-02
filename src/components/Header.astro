@@ -1,0 +1,129 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/elita-logo.png";
+import Icon from "./Icon.astro";
+import MessengerMenu from "./MessengerMenu.astro";
+import { mainPhone, channels } from "../data/school";
+
+const nav = [
+  { href: "#prices", label: "Ціни" },
+  { href: "#path", label: "Шлях до прав" },
+  { href: "#format", label: "Як навчаємось" },
+  { href: "#branches", label: "Філії" },
+  { href: "#services", label: "Послуги" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="hdr" data-rec="R-005">
+  <div class="hdr__in container">
+    <a class="hdr__logo" href="#top" aria-label="Автошкола «Еліта», на початок сторінки">
+      <Image src={logo} alt="Автошкола «Еліта»" width={132} height={41} densities={[1, 2]} loading="eager" data-rec="R-008" />
+    </a>
+
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="hdr__acts">
+      <a class="hdr__phone tnum" href={`tel:${mainPhone.tel}`}>{mainPhone.display}</a>
+      <MessengerMenu class="hdr__write" rec="R-003" />
+      <a class="hdr__call" href={`tel:${mainPhone.tel}`} aria-label={`Зателефонувати ${mainPhone.display}`}>
+        <Icon name="phone" size={22} />
+      </a>
+      <details class="mnav" data-mnav>
+        <summary class="mnav__btn" aria-label="Меню">
+          <span class="mnav__open"><Icon name="menu" size={24} /></span>
+          <span class="mnav__close"><Icon name="close" size={24} /></span>
+        </summary>
+        <div class="mnav__panel">
+          <nav aria-label="Розділи сторінки (меню)">
+            <ul class="mnav__list">
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <div class="mnav__ch">
+            <a class="btn btn--primary" href={`tel:${mainPhone.tel}`}>Зателефонувати</a>
+            <ul class="mnav__msg" aria-label="Месенджери">
+              {channels.map((c) => <li><a class="btn btn--outline" href={c.href} rel="noopener" target="_blank">{c.name}</a></li>)}
+            </ul>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .hdr__in { display: flex; align-items: center; gap: var(--s-4); height: var(--header-h); }
+  .hdr__logo { display: inline-flex; flex: none; margin-right: auto; padding: var(--s-1) 0; }
+  .hdr__logo img { width: 132px; height: auto; }
+  .hdr__nav { display: none; }
+  .hdr__nav ul { display: flex; gap: clamp(var(--s-3), 1.4vw, var(--s-5)); margin: 0; padding: 0; list-style: none; }
+  .hdr__nav a, .hdr__phone {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-size: var(--fs-body); text-decoration: none; color: var(--color-text); white-space: nowrap;
+    background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat;
+    background-size: 100% 2px; background-position: 0 calc(100% - 8px);
+  }
+  .hdr__nav a { background-size: 0 2px; transition: background-size var(--dur-short) var(--ease-out); }
+  .hdr__nav a:hover { background-size: 100% 2px; }
+  .hdr__acts { display: flex; align-items: center; gap: var(--s-3); }
+  .hdr__phone { display: none; font-weight: 600; }
+  .hdr__phone:hover { color: var(--color-accent); }
+  .hdr__acts :global(.hdr__write) { display: none; }
+  :global(.hdr__write .btn) { min-height: 44px; }
+  :global(.hdr__write .msg__list) { left: auto; right: 0; }
+  .hdr__call, .mnav__btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: var(--radius); color: var(--color-text);
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .hdr__call { background: var(--color-accent); color: var(--color-white); }
+  .hdr__call:hover { background: var(--color-accent-strong); }
+  .mnav__btn { list-style: none; cursor: pointer; border: 2px solid var(--color-text); }
+  .mnav__btn::-webkit-details-marker { display: none; }
+  .mnav__btn:hover { background: var(--color-sunken); }
+  .mnav__close { display: none; }
+  .mnav[open] .mnav__open { display: none; }
+  .mnav[open] .mnav__close { display: inline-flex; }
+  .mnav__panel {
+    position: fixed; left: 0; right: 0; top: var(--header-h); z-index: 49;
+    max-height: calc(100dvh - var(--header-h)); overflow-y: auto;
+    padding: var(--s-4) var(--space) var(--s-5);
+    background: var(--color-bg); border-bottom: 1px solid var(--color-line);
+  }
+  .mnav[open] .mnav__panel { animation: panel-in var(--dur-short) var(--ease-out); }
+  .mnav__list { margin: 0 0 var(--s-4); padding: 0; list-style: none; }
+  .mnav__list a {
+    white-space: nowrap;
+    display: flex; align-items: center; min-height: 56px;
+    font: 800 1.5rem/1.1 var(--font-display); letter-spacing: -0.02em; text-decoration: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .mnav__ch { display: grid; gap: var(--s-2); }
+  .mnav__msg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  .mnav__msg .btn { width: 100%; padding: 0 var(--s-1); }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+  @media (min-width: 48rem) {
+    .hdr__phone { display: inline-flex; }
+    .hdr__acts :global(.hdr__write) { display: inline-block; }
+    .hdr__call { display: none; }
+  }
+  @media (min-width: 80rem) {
+    .hdr__nav { display: block; }
+    .mnav { display: none; }
+    .hdr__logo { margin-right: clamp(var(--s-4), 3vw, var(--s-6)); }
+    .hdr__nav { margin-right: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mnav[open] .mnav__panel { animation: none; }
+  }
+</style>

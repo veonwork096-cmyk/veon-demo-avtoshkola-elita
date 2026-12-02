@@ -1,0 +1,38 @@
+---
+// «Написати»: disclosure with the three real channels (works without JS as <details>;
+// main.ts adds Esc / outside click closing and focus return).
+import { channels } from "../data/school";
+interface Props { label?: string; variant?: "outline" | "outline-light" | "ghost"; up?: boolean; class?: string; rec?: string }
+const { label = "Написати", variant = "outline", up = false, class: cls, rec } = Astro.props;
+---
+<details class:list={["msg", { "msg--up": up }, cls]} data-msg data-rec={rec}>
+  <summary class:list={["btn", `btn--${variant}`]}>{label}</summary>
+  <ul class="msg__list" aria-label="Месенджери">
+    {channels.map((c) => (
+      <li><a class="msg__link" href={c.href} rel="noopener" target="_blank">{c.name}</a></li>
+    ))}
+  </ul>
+</details>
+<style>
+  .msg { position: relative; display: inline-block; }
+  .msg > summary { list-style: none; }
+  .msg > summary::-webkit-details-marker { display: none; }
+  .msg__list {
+    position: absolute; z-index: 40; top: calc(100% + var(--s-1)); left: 0;
+    min-width: 12rem; margin: 0; padding: var(--s-1); list-style: none;
+    background: var(--color-white); color: var(--color-text);
+    border: 1px solid var(--color-line); border-radius: var(--radius);
+    box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--color-text) 35%, transparent);
+  }
+  .msg--up .msg__list { top: auto; bottom: calc(100% + var(--s-1)); }
+  .msg[open] .msg__list { animation: msg-in var(--dur-short) var(--ease-out); }
+  .msg__link {
+    display: flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-3);
+    font-weight: 600; text-decoration: none; border-radius: var(--radius);
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .msg__link:hover { background: var(--color-sunken); }
+  .msg__link:focus-visible { outline: 2px solid var(--color-text); outline-offset: -2px; }
+  @keyframes msg-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .msg[open] .msg__list { animation: none; } }
+</style>

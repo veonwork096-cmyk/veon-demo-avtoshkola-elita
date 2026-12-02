@@ -1,0 +1,40 @@
+---
+import FutureLink from "./FutureLink.astro";
+import MessengerMenu from "./MessengerMenu.astro";
+import { services, FUTURE } from "../data/school";
+---
+<section id="services" class="sec svc" data-rec="R-007" aria-labelledby="svc-title">
+  <div class="container svc__grid">
+    <div class="svc__head">
+      <h2 id="svc-title">Окремі заняття і подарунки</h2>
+      <p class="svc__cat">Зараз навчаємо категорії B. Категорії A, C і D — готуємо.</p>
+      <MessengerMenu label="Запитати в месенджері" class="svc__ask" />
+    </div>
+    <ul class="svc__list">
+      {services.map((s, i) => (
+        <li class="svc__item">
+          <span class="svc__n tnum" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <FutureLink note={FUTURE} class="svc__link">{s}</FutureLink>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .svc__grid { display: grid; gap: var(--s-5) var(--gutter); grid-template-columns: minmax(0, 1fr); }
+  .svc__head { display: grid; gap: var(--s-4); align-content: start; justify-items: start; }
+  .svc__cat { color: var(--color-muted); }
+  .svc__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gutter); margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--color-text); }
+  .svc__item { display: flex; align-items: baseline; gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--color-line); }
+  .svc__n { color: var(--color-muted); font-size: var(--fs-sm); min-width: 2ch; }
+  .svc__item :global(.svc__link) { font: 800 clamp(1.25rem, 1rem + 1vw, 1.75rem)/1.2 var(--font-display); letter-spacing: -0.02em; min-height: 44px; }
+  @media (min-width: 48rem) {
+    .svc__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    .svc__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .svc__head { grid-column: 1 / span 4; }
+    .svc__list { grid-column: 5 / span 8; }
+  }
+</style>

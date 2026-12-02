@@ -1,0 +1,50 @@
+---
+import Chevron from "./Chevron.astro";
+import FutureLink from "./FutureLink.astro";
+import { branches, mapHref, mainPhone, FUTURE } from "../data/school";
+---
+<section id="branches" class="sec br on-red" data-rec="R-004" aria-labelledby="br-title">
+  <div class="container">
+    <div class="br__head">
+      <h2 id="br-title">Чотири адреси в місті</h2>
+      <p>Час занять на кожній адресі уточнюйте телефоном <a class="link tnum" href={`tel:${mainPhone.tel}`}>{mainPhone.display}</a>.</p>
+    </div>
+    <ul class="br__list">
+      {branches.map((b) => (
+        <li class="br__item">
+          <Chevron dir="right" size={22} class="br__sig" />
+          <h3 class="br__street">{b.street}</h3>
+          {b.detail && <p class="br__detail">{b.detail}</p>}
+          <div class="br__acts">
+            <a class="btn btn--outline-light br__route" href={mapHref(b)} rel="noopener" target="_blank">Маршрут<span class="visually-hidden"> до {b.street}</span></a>
+            <FutureLink note={FUTURE}>Про філію</FutureLink>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .br { background: var(--color-accent); color: var(--color-white); }
+  .br__head { display: grid; gap: var(--s-3); margin-bottom: clamp(var(--s-5), 4vw, var(--s-6)); }
+  .br__head h2 { text-wrap: balance; }
+  .br__head p { color: var(--color-on-accent-muted); }
+  .br__head a { color: var(--color-white); font-weight: 600; white-space: nowrap; }
+  .br__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gutter); margin: 0; padding: 0; list-style: none; }
+  .br__item { display: grid; align-content: start; justify-items: start; gap: var(--s-2); padding: var(--s-4) 0 var(--s-5); border-top: 1px solid var(--color-on-accent-muted); }
+  :global(.br__sig) { color: var(--color-white); }
+  .br__street { font-size: var(--fs-h2); line-height: 1; }
+  .br__detail { color: var(--color-on-accent-muted); }
+  .br__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-2); }
+  .br__acts :global(.future-link) { min-height: 44px; font-weight: 600; }
+  .br__route { min-height: var(--tap); }
+  @media (min-width: 48rem) {
+    .br__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    .br__head { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+    .br__head h2 { grid-column: 1 / span 7; }
+    .br__head p { grid-column: 8 / span 5; }
+  }
+</style>

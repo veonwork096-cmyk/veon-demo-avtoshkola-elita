@@ -1,0 +1,64 @@
+---
+import Chevron from "./Chevron.astro";
+// W-F009, W-F005 — the route to the licence; each stop is a fact from the school's category B page
+const stops = [
+  { when: "5 тижнів", what: "Теорія", text: "10 лекцій ПДР і лекція з домедичної допомоги, онлайн або в аудиторії." },
+  { when: "від 10 годин", what: "Практика", text: "Водіння з інструктором на механіці чи автоматі." },
+  { when: "щосереди, 3 години", what: "Підготовка до іспиту", text: "Окреме заняття перед складанням іспиту." },
+  { when: "СЦ МВС", what: "Іспит", text: "Складаєте іспит у сервісному центрі МВС." },
+];
+---
+<section id="path" class="sec path" aria-labelledby="path-title">
+  <div class="container">
+    <div class="sec__head path__head">
+      <h2 id="path-title">Від першої лекції до іспиту в СЦ МВС</h2>
+      <p>Вчитися на категорію B можна з 18 років.</p>
+    </div>
+
+    <ol class="route">
+      {stops.map((s, i) => (
+        <li class="route__stop">
+          <span class="route__pin" aria-hidden="true"><Chevron dir="right" size={22} /></span>
+          <p class="route__when num">{s.when}</p>
+          <h3 class="route__what"><span class="visually-hidden">Крок {i + 1}. </span>{s.what}</h3>
+          <p class="route__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="guarantee on-red" data-rec="R-006">
+    <div class="container guarantee__in">
+      <Chevron dir="right" size={40} class="guarantee__sig" />
+      <p class="guarantee__text">Не склали з першого разу — повторний курс без оплати.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .path { padding-bottom: 0; }
+  .route { position: relative; display: grid; gap: var(--s-5); margin: 0; padding: 0 0 0 var(--s-5); list-style: none; }
+  .route::before { content: ""; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 2px; background: var(--color-text); }
+  .route__stop { position: relative; display: grid; gap: var(--s-1); }
+  .route__pin {
+    position: absolute; left: calc(-1 * var(--s-5)); top: 0;
+    display: grid; place-items: center; width: 22px; height: 30px;
+    background: var(--color-bg); color: var(--color-brand);
+  }
+  .route__when { font-size: var(--fs-h3); }
+  .route__what { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-body); letter-spacing: 0; line-height: 1.3; }
+  .route__text { color: var(--color-muted); max-width: 30ch; }
+
+  .guarantee { margin-top: var(--section-y); background: var(--color-accent); color: var(--color-white); }
+  .guarantee__in { display: flex; align-items: center; gap: var(--s-4); padding-block: clamp(var(--s-5), 5vw, var(--s-6)); }
+  :global(.guarantee__sig) { color: var(--color-white); }
+  .guarantee__text { font: 800 var(--fs-h3)/1.1 var(--font-display); letter-spacing: -0.02em; max-width: 30ch; }
+
+  @media (min-width: 64rem) {
+    .route { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); padding: var(--s-5) 0 0; }
+    .route::before { left: 0; right: 0; top: 10px; bottom: auto; width: auto; height: 2px; }
+    .route__pin { left: 0; top: calc(-1 * var(--s-5)); width: 30px; height: 22px; }
+    .route__stop { padding-top: var(--s-3); padding-right: var(--s-4); }
+    .guarantee__text { max-width: none; }
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import Chevron from "./Chevron.astro";
+import MessengerMenu from "./MessengerMenu.astro";
+import { mainPhone, theory, hourPrice, uah } from "../data/school";
+---
+<section id="hero" class="hero" data-rec="R-001,G-R005" aria-labelledby="hero-title">
+  <div class="hero__grid">
+    <h1 id="hero-title" class="hero__title" data-rec="SEO-R001">
+      <span class="hero__line" style="--i:0">Права категорії B</span>
+      <span class="hero__line" style="--i:1">в Івано-Франківську</span>
+    </h1>
+
+    <p class="hero__lead">Теорія онлайн 24/7 або в аудиторії, практика на механіці чи автоматі. Чотири адреси в місті.</p>
+
+    <div class="hero__field" aria-hidden="true"></div>
+
+    <div class="hero__acts" data-rec="R-003">
+      <a class="btn btn--primary hero__call" href={`tel:${mainPhone.tel}`} data-hero-call>
+        Зателефонувати <span class="tnum hero__num">{mainPhone.display}</span>
+      </a>
+      <MessengerMenu class="hero__write" />
+    </div>
+
+    <div class="hero__plate">
+      <Chevron dir="left" class="hero__signal" size={56} />
+      <dl class="hero__prices">
+        <div>
+          <dt>Теорія</dt>
+          <dd class="num">{uah(theory.price)}</dd>
+        </div>
+        <div>
+          <dt>Практика</dt>
+          <dd><span class="num">{uah(hourPrice)}</span> <span class="hero__unit">за годину</span></dd>
+        </div>
+      </dl>
+    </div>
+
+    <p class="hero__rate" data-rec="R-006">
+      <strong>4,9</strong> із 2014 відгуків на TOP20, №1 серед автошкіл міста
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: clamp(var(--s-4), 5vw, var(--s-6)); padding-bottom: clamp(var(--s-5), 6vw, var(--s-7)); overflow-x: clip; }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: [full-start] var(--space) [content-start] repeat(12, minmax(0, 1fr)) [content-end] var(--space) [full-end];
+    column-gap: 0;
+  }
+  @media (min-width: 82.5rem) {
+    /* cap the content at --container, margins grow */
+    .hero__grid { grid-template-columns: [full-start] minmax(var(--space), 1fr) [content-start] repeat(12, minmax(0, calc(var(--container) / 12))) [content-end] minmax(var(--space), 1fr) [full-end]; }
+  }
+
+  .hero__title { grid-column: content-start / content-end; grid-row: 1; font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -0.03em; }
+  .hero__line { display: block; }
+  .hero__lead { grid-column: content-start / content-end; grid-row: 2; margin-top: var(--s-4); font-size: clamp(var(--fs-body), 0.9rem + 1vw, var(--fs-lead)); line-height: 1.4; color: var(--color-text); max-width: 34ch; }
+
+  /* Mobile: red field spans plate + actions, full bleed (concept.md 8.3) */
+  .hero__field { grid-column: full-start / full-end; grid-row: 3 / 5; margin-top: var(--s-5); background: var(--color-accent); }
+  .hero__plate { grid-column: content-start / content-end; grid-row: 3; margin-top: var(--s-5); padding-top: var(--s-4); display: flex; align-items: flex-start; gap: var(--s-3); color: var(--color-white); }
+  :global(.hero__signal) { color: var(--color-white); width: 40px; height: 40px; rotate: -90deg; }
+  .hero__prices { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; }
+  .hero__prices dt { font-size: var(--fs-sm); color: var(--color-on-accent-muted); }
+  .hero__prices dd { margin: 0; }
+  .hero__prices .num { font-size: clamp(2rem, 1rem + 4vw, 5.25rem); font-variant-numeric: tabular-nums; }
+  .hero__prices dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); }
+  .hero__unit { font-weight: 600; color: var(--color-white); }
+  .hero__acts { grid-column: content-start / content-end; grid-row: 4; display: flex; flex-wrap: wrap; gap: var(--s-2); padding: var(--s-4) 0 var(--s-4); position: relative; z-index: 2; }
+  .hero__call { flex: 1 1 100%; }
+  .hero__num { font-weight: 400; }
+  @media (max-width: 23.74rem) { .hero__num { display: none; } }
+  :global(.hero__write) { flex: 1 1 100%; }
+  :global(.hero__write > .btn) { width: 100%; }
+  .hero__rate { grid-column: content-start / content-end; grid-row: 5; margin-top: var(--s-4); font-size: var(--fs-body); color: var(--color-muted); }
+  .hero__rate strong { color: var(--color-text); font-weight: 600; }
+
+  /* On the red field buttons turn white (concept.md 8.3) */
+  @media (max-width: 63.99rem) {
+    .hero__acts :global(.btn--primary) { background: var(--color-white); color: var(--color-accent); }
+    .hero__acts :global(.btn--primary:hover) { background: var(--color-on-accent-muted); }
+    .hero__acts :global(.btn--outline) { color: var(--color-white); border-color: var(--color-white); }
+    .hero__acts :global(.btn--outline:hover) { background: var(--color-white); color: var(--color-accent); }
+    .hero__acts :global(:focus-visible) { outline-color: var(--color-white); }
+  }
+  @media (min-width: 36rem) and (max-width: 63.99rem) {
+    .hero__call, :global(.hero__write) { flex: 0 1 auto; }
+  }
+
+  /* Desktop: H1 across 10 columns; left — lead, actions, rating; right — red price plate to the window edge */
+  @media (min-width: 64rem) {
+    .hero { padding-top: var(--s-5); padding-bottom: var(--s-6); }
+    .hero__title { grid-column: content-start / span 11; }
+    .hero__lead { grid-column: content-start / span 5; grid-row: 2; align-self: start; margin-top: var(--s-5); }
+    .hero__acts { grid-column: content-start / span 6; grid-row: 3; align-self: start; padding: var(--s-5) 0 0; }
+    .hero__call, :global(.hero__write) { flex: 0 1 auto; }
+    .hero__rate { grid-column: content-start / span 5; grid-row: 4; margin-top: var(--s-5); }
+    .hero__field { grid-column: 8 / full-end; grid-row: 2 / 5; margin-top: var(--s-5); }
+    .hero__plate {
+      grid-column: 8 / content-end; grid-row: 2 / 5; align-self: stretch;
+      margin-top: var(--s-5); padding: var(--s-5) 0 var(--s-5) var(--s-5);
+      flex-direction: row; align-items: center; gap: var(--s-5);
+    }
+    :global(.hero__signal) { width: 64px; height: 64px; }
+    .hero__prices { flex-direction: row; flex-wrap: wrap; gap: var(--s-4) var(--s-6); }
+    .hero__plate { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--s-4); }
+  }
+
+  /* Effect 1 — the turn signal blinks twice after load (2 × 450 ms, start 300 ms) */
+  :global(.js .hero__signal) { animation: blink 450ms var(--ease-in-out) 300ms 2; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+
+  /* Effect 2 — H1 lines settle 8 px with a 60 ms step; opacity stays 1 (LCP not delayed) */
+  :global(.js) .hero__line { animation: settle 500ms var(--ease-out) both; animation-delay: calc(var(--i) * 60ms); }
+  @keyframes settle { from { transform: translateY(8px); } to { transform: none; } }
+  @media (max-width: 47.99rem) { :global(.js) .hero__line { animation-duration: 400ms; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js .hero__signal), :global(.js) .hero__line { animation: none; }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/elita-logo.png";
+import FutureLink from "./FutureLink.astro";
+import { branches, mainPhone, otherPhones, channels, socials, FUTURE } from "../data/school";
+---
+<footer class="ft">
+  <div class="container ft__grid">
+    <div class="ft__brand">
+      <a href="#top" class="ft__logo" aria-label="Автошкола «Еліта», на початок сторінки">
+        <Image src={logo} alt="Автошкола «Еліта»" width={132} height={41} densities={[1, 2]} loading="lazy" />
+      </a>
+      <p class="ft__muted">Права категорії B в Івано-Франківську.</p>
+    </div>
+    <div>
+      <p class="ft__h">Адреси</p>
+      <ul>{branches.map((b) => <li>{b.street}</li>)}</ul>
+    </div>
+    <div>
+      <p class="ft__h">Телефони</p>
+      <ul>{[mainPhone].concat(otherPhones).map((p) => <li><a class="ft__a tnum" href={`tel:${p.tel}`}>{p.display}</a></li>)}</ul>
+    </div>
+    <div>
+      <p class="ft__h">Месенджери й соцмережі</p>
+      <ul>{channels.concat(socials).map((c) => <li><a class="ft__a" href={c.href} rel="noopener" target="_blank">{c.name}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="container ft__legal">
+    <p class="ft__muted">© 2026 Автошкола «Еліта»</p>
+    <ul>
+      <li><FutureLink note={FUTURE}>Політика конфіденційності</FutureLink></li>
+      <li><FutureLink note={FUTURE}>Договір оферти</FutureLink></li>
+      <li><FutureLink note={FUTURE}>Рус</FutureLink></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .ft { padding-block: var(--s-6) var(--s-5); border-top: 1px solid var(--color-line); font-size: var(--fs-sm); }
+  .ft ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-1); }
+  .ft__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5) var(--gutter); }
+  .ft__brand { display: grid; gap: var(--s-3); align-content: start; }
+  .ft__logo { display: inline-flex; justify-self: start; }
+  .ft__logo img { width: 132px; height: auto; }
+  .ft__h { font-weight: 600; margin-bottom: var(--s-2); }
+  .ft__muted { color: var(--color-muted); }
+  .ft__a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: none; }
+  .ft__a:hover { text-decoration: underline; }
+  .ft__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--color-line); }
+  .ft__legal ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+  .ft__legal :global(.future-link) { min-height: 32px; }
+  @media (min-width: 48rem) { .ft__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .ft__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

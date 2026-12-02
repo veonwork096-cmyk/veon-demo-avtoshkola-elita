@@ -1,0 +1,107 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { fleet, FUTURE, mainPhone } from "../data/school";
+// products_services[5], W-F009, W-F010 (models without counts), W-F011
+const groups = [
+  {
+    id: "theory", title: "Теорія", label: "Формат теорії",
+    tabs: [
+      { id: "online", name: "Онлайн 24/7", body: { lead: "Платформа з відеолекціями, тестами й підручником.", note: "Вчитеся, коли зручно: вдень, уночі, у вихідні." } },
+      { id: "class", name: "Аудиторія", body: { lead: "Ті самі лекції в аудиторіях у місті.", note: "Курс той самий: 5 тижнів, 10 лекцій ПДР і домедична допомога." } },
+    ],
+  },
+  {
+    id: "drive", title: "Практика", label: "Коробка передач",
+    tabs: [
+      { id: "manual", name: "Механіка", cars: fleet.manual, body: { lead: "Автомобілі з механічною коробкою:", note: "" } },
+      { id: "auto", name: "Автомат", cars: fleet.automatic, body: { lead: "Автомобілі з автоматичною коробкою:", note: "Запитайте про вільні години на автоматі, коли телефонуватимете." } },
+    ],
+  },
+];
+---
+<section id="format" class="sec format" data-rec="R-009" aria-labelledby="format-title">
+  <div class="container">
+    <div class="sec__head format__head">
+      <h2 id="format-title">Онлайн чи в аудиторії, механіка чи автомат</h2>
+    </div>
+
+    <div class="format__grid">
+      {groups.map((g) => (
+        <div class="fgroup" data-tabs>
+          <h3 class="fgroup__title">{g.title}</h3>
+          <div class="fgroup__tabs" role="tablist" aria-label={g.label}>
+            {g.tabs.map((t, i) => (
+              <button type="button" role="tab" class="fgroup__tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{t.name}</button>
+            ))}
+          </div>
+          {g.tabs.map((t) => (
+            <div class="fgroup__panel" id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} tabindex="0">
+              <p class="fgroup__name">{t.name}</p>
+              <p class="fgroup__lead">{t.body.lead}</p>
+              {"cars" in t && t.cars && (
+                <ul class="cars">
+                  {t.cars.map((c) => <li>{c}</li>)}
+                </ul>
+              )}
+              {t.body.note && <p class="fgroup__note">{t.body.note}</p>}
+              {t.id === "auto" && <a class="btn btn--primary fgroup__call" href={`tel:${mainPhone.tel}`}>Зателефонувати <span class="tnum">{mainPhone.display}</span></a>}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <div class="format__foot" data-rec="R-006">
+      <p class="format__team"><span class="num">10</span> інструкторів, стаж від 4 до 31 року</p>
+      <ul class="format__more">
+        <li><FutureLink note={FUTURE}>Інструктори</FutureLink></li>
+        <li><FutureLink note={FUTURE}>Автопарк</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .format { background: var(--color-sunken); }
+  .format__grid { display: grid; gap: var(--s-6) var(--gutter); grid-template-columns: minmax(0, 1fr); }
+  .fgroup { display: grid; align-content: start; gap: var(--s-3); }
+  .fgroup__title { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-body); letter-spacing: 0; color: var(--color-muted); line-height: 1.3; }
+  .fgroup__tabs { display: none; }
+  :global(.js) .fgroup__tabs { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); justify-self: start; border: 2px solid var(--color-text); border-radius: var(--radius); }
+  .fgroup__tab {
+    min-height: var(--tap); padding: 0 var(--s-4);
+    font: 600 var(--fs-body)/1 var(--font-body); color: var(--color-text);
+    background: transparent; border: 0; cursor: pointer; white-space: nowrap;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .fgroup__tab:hover { background: var(--color-bg); }
+  .fgroup__tab[aria-selected="true"] { background: var(--color-text); color: var(--color-bg); }
+  .fgroup__tab:focus-visible { outline-offset: 2px; }
+  .fgroup__panel { display: grid; gap: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--color-line); }
+  .fgroup__panel[hidden] { display: none; }
+  .fgroup__panel + .fgroup__panel { margin-top: var(--s-4); }
+  :global(.js) .fgroup__panel + .fgroup__panel { margin-top: 0; }
+  .fgroup__panel:focus-visible { outline-offset: 6px; }
+  /* With JS the tab carries the name; without JS each panel shows its own */
+  :global(.js) .fgroup__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .fgroup__name { font-weight: 600; }
+  .fgroup__panel:not([hidden]) { animation: swap var(--dur-short) var(--ease-out); }
+  .fgroup__lead { font-size: var(--fs-lead); line-height: 1.35; max-width: 28ch; }
+  .fgroup__note { color: var(--color-muted); }
+  .fgroup__call { justify-self: start; }
+  @media (max-width: 23.74rem) { .fgroup__call .tnum { display: none; } }
+  .cars { margin: 0; padding: 0; list-style: none; display: grid; }
+  .cars li { font: 800 clamp(1.5rem, 1rem + 2vw, 2.5rem)/1.15 var(--font-display); letter-spacing: -0.02em; padding: var(--s-1) 0; border-bottom: 1px solid var(--color-line); }
+  @keyframes swap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .format__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-3) var(--s-5); margin-top: var(--s-6); padding-top: var(--s-4); border-top: 2px solid var(--color-text); }
+  .format__team { font-size: var(--fs-lead); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); max-width: none; }
+  .format__team .num { font-size: var(--fs-h2); }
+  .format__more { display: flex; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  .format__more :global(.future-link) { min-height: 44px; font-weight: 600; }
+
+  @media (min-width: 64rem) {
+    .format__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-7); }
+  }
+  @media (prefers-reduced-motion: reduce) { .fgroup__panel:not([hidden]) { animation: none; } }
+</style>

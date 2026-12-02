@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Prices from "../components/Prices.astro";
+import Path from "../components/Path.astro";
+import Format from "../components/Format.astro";
+import Reputation from "../components/Reputation.astro";
+import Branches from "../components/Branches.astro";
+import Services from "../components/Services.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import StickyBar from "../components/StickyBar.astro";
+import { mainPhone, otherPhones, socials, branches } from "../data/school";
+
+const title = "Автошкола «Еліта» Івано-Франківськ — права категорії B, ціни";
+const description =
+  "Права категорії B: теорія онлайн або в аудиторії — 3 500 ₴, практика 700 ₴/год на механіці чи автоматі. 4 адреси в Івано-Франківську. Телефонуйте.";
+
+// JSON-LD DrivingSchool (SEO-R003): no aggregateRating (third-party rating), no openingHours (schedule not confirmed)
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "DrivingSchool",
+  name: "Автошкола «Еліта»",
+  telephone: [mainPhone, ...otherPhones].map((p) => p.tel),
+  areaServed: "Івано-Франківськ",
+  sameAs: socials.map((s) => s.href),
+  location: branches.map((b) => ({
+    "@type": "Place",
+    name: b.detail ? `${b.street}, ${b.detail}` : b.street,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: b.detail ? `${b.street}, ${b.detail}` : b.street,
+      addressLocality: "Івано-Франківськ",
+      addressCountry: "UA",
+    },
+  })),
+};
+// Favicon: the chevron of the logo (SVG data URI)
+const favicon =
+  "data:image/svg+xml," +
+  encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 1 22 1 11 12 22 23 15.5 23 4.5 12Z" fill="#E3262B"/></svg>');
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="SEO-R003" set:html={JSON.stringify(ld)} />
+  <link slot="head" rel="icon" href={favicon} type="image/svg+xml" />
+  <Header slot="header" />
+  <Hero />
+  <Prices />
+  <Path />
+  <Format />
+  <Reputation />
+  <Branches />
+  <Services />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <StickyBar />
+  </Fragment>
+</Base>
